@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Love</title>
+
+<style>
+
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f7f3ee;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    position:relative;
+}
+
+/* PAPER EFFECT */
+
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:
+    radial-gradient(rgba(0,0,0,.03) 1px, transparent 1px);
+    background-size:22px 22px;
+    z-index:-1;
+}
+
+/* CARD */
+
+.container{
+    width:100%;
+    max-width:520px;
+    background:#fffdfb;
+    border-radius:35px;
+    padding:50px 35px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+    position:relative;
+    overflow:hidden;
+    animation:fade .8s ease;
+}
+
+/* DECOR */
+
+.container::before{
+    content:'❤';
+    position:absolute;
+    top:18px;
+    right:22px;
+    font-size:1.5rem;
+    color:#c9475c;
+}
+
+.cat{
+    font-size:4rem;
+    margin-bottom:10px;
+    animation:bounce 2s infinite;
+}
+
+.main-title{
+    font-family:'Caveat',cursive;
+    font-size:4rem;
+    color:#b33b52;
+    line-height:1;
+}
+
+.sub-text{
+    margin-top:15px;
+    color:#777;
+    font-size:.95rem;
+    letter-spacing:1px;
+}
+
+/* BUTTONS */
+
+.btn-group{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:35px;
+}
+
+.btn{
+    border:none;
+    background:#fff;
+    border:2px solid #b33b52;
+    color:#b33b52;
+    padding:13px 28px;
+    border-radius:50px;
+    font-size:.85rem;
+    font-weight:600;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:.3s;
+    text-transform:uppercase;
+}
+
+.btn:hover{
+    background:#b33b52;
+    color:white;
+    transform:translateY(-3px);
+}
+
+/* SCREEN */
+
+.screen{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+/* SHAKE */
+
+.shake{
+    animation:shake .4s;
+}
+
+/* ANIMATIONS */
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-5px);}
+    50%{transform:translateX(5px);}
+    75%{transform:translateX(-5px);}
+    100%{transform:translateX(0);}
+}
+
+@media(max-width:500px){
+
+    .main-title{
+        font-size:3.2rem;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- FIRST SCREEN -->
+
+    <div class="screen active" id="screen1">
+
+        <div class="cat">🐻</div>
+
+        <h1 class="main-title">
+            Hello<br>My Love! <br> Happy Monthsarry <br>
+        </h1>
+
+        <p class="sub-text">
+            I made something special just for you ✨
+        </p>
+
+        <div class="btn-group">
+
+            <a href="jai1.html">
+                <button class="btn">
+                    Open Gift
+                </button>
+            </a>
+
+            <button class="btn" id="noBtn" onclick="moveButton()">
+                No Thanks
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let clickCount = 0;
+
+function moveButton(){
+
+    const btn = document.getElementById('noBtn');
+
+    clickCount++;
+
+    btn.classList.add('shake');
+
+    setTimeout(()=>{
+        btn.classList.remove('shake');
+    },400);
+
+    if(clickCount == 1){
+
+        btn.innerHTML = "Sure Ka?";
+
+    }
+
+    else if(clickCount == 2){
+
+        btn.innerHTML = "Please? 😪 ";
+
+    }
+
+    else{
+
+        btn.innerHTML = "Open Nalang 😭";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
